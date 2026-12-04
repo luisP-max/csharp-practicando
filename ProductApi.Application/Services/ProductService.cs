@@ -56,7 +56,7 @@ public class ProductService : IProductService
         var product = await _repository.GetByIdAsync(id);
         if (product is null) return false;
 
-        // Regla del reto: eliminar la imagen asociada al eliminar un producto
+        // elimina la imagen asociada al eliminar un producto
         if (!string.IsNullOrEmpty(product.ImageUrl))
         {
             await _blobStorage.DeleteImageAsync(product.ImageUrl);

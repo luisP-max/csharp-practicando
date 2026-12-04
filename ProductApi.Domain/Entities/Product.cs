@@ -2,7 +2,7 @@ namespace ProductApi.Domain.Entities;
 
 public class Product
 {
-    // 1. Propiedades (equivalente a los campos de tu tabla / atributos del objeto)
+    // Propiedades (equivalente a los campos de tu tabla / atributos del objeto)
     public Guid Id { get; private set; }
     public string Name { get; private set; } = string.Empty;
     public string? Description { get; private set; }
@@ -13,10 +13,10 @@ public class Product
     public DateTime CreatedAt { get; private set; }
     public DateTime UpdatedAt { get; private set; }
 
-    // 2. Constructor vacío privado (lo necesita el ORM más adelante para reconstruir objetos desde la BD)
+    //Constructor vacío privado (lo necesita el ORM más adelante para reconstruir objetos desde la BD)
     private Product() { }
 
-    // 3. Constructor público (se ejecuta cuando hacemos "new Product(...)")
+    // Constructor público (se ejecuta cuando hacemos "new Product(...)")
     public Product(string name, string? description, decimal price, int stock)
     {
         Validate(name, price, stock);
@@ -31,7 +31,7 @@ public class Product
         UpdatedAt = DateTime.UtcNow;
     }
 
-    // 4. Métodos de comportamiento (modifican el estado del producto de forma controlada)
+    // Métodos de comportamiento (modifican el estado del producto de forma controlada)
     public void Update(string name, string? description, decimal price, int stock, bool isActive)
     {
         Validate(name, price, stock);
@@ -50,7 +50,7 @@ public class Product
         UpdatedAt = DateTime.UtcNow;
     }
 
-    // 5. Reglas de negocio (validaciones internas)
+    // Reglas de negocio (validaciones internas)
     private static void Validate(string name, decimal price, int stock)
     {
         if (string.IsNullOrWhiteSpace(name))
